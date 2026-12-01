@@ -230,6 +230,12 @@ const EXP={};
 function setType(id,ty){const t=truck(id);t.type=t.type===ty?null:ty;save();render()}
 function setSup(id,v){const t=truck(id);t.sup=v.trim();if(t.sup&&!S.sups.includes(t.sup))S.sups.unshift(t.sup);S.sups=S.sups.slice(0,30);save()}
 function truck(id){return day().trucks.find(t=>t.id===id)}
+// ---- NCC hóa chất: danh sách từ DM_HOA_CHAT (server) + tên gõ tay
+let CAT=(()=>{try{return JSON.parse(localStorage.getItem('kholog.cat'))||[]}catch(e){return []}})();
+function supList(q){q=(q||'').trim().toLowerCase();const seen={},all=[];S.sups.concat(CAT).forEach(x=>{if(x&&!seen[x]){seen[x]=1;all.push(x)}});return (q?all.filter(x=>x.toLowerCase().includes(q)):all).slice(0,q?12:10)}
+function supChips(id,q){const t=truck(id);return supList(q).map(x=>`<button type="button" class="chip ${t&&t.sup===x?'on':''}" data-v="${esc(x)}" onclick="pickSup('${id}',this.dataset.v)">${esc(x)}</button>`).join('')}
+function pickSup(id,v){const t=truck(id);if(!t)return;if(t.sup===v){setSup(id,'')}else setSup(id,v);render()}
+function supType(id,v){setSup(id,v);const c=document.getElementById('sc-'+id);if(c)c.innerHTML=supChips(id,v)}
 function tStep(id){const t=truck(id),now=Date.now();if(stage(t)==='done')return;
  t.end=t.wout=t.done=now;
  if(isToday()&&!day().trucks.some(x=>x.id!==id&&stage(x)!=='done')){const a=day().log.find(e=>!e.end);if(a&&a.act==='recv')a.end=now}
@@ -378,6 +384,7 @@ function truckCard(t,td){
   <div class="big ${over?'bad ':''}${en?'':'tu'}" ${en?'':'data-s="'+a+'"'}>${D(u)}</div><small>${s==='done'?T(a)+'–'+T(en):'进行中 Đang nhận'}</small>
   ${over?`<div class="bad" style="font-weight:700;margin-top:6px">⚠ 超标准 vượt chuẩn ${STD}' → +${u-STD}'</div>`:''}
   ${td&&s!=='done'?`<button class="ok full" style="margin-top:10px;min-height:54px;font-size:18px" onclick="tStep('${t.id}')">✔ 完成 Xong</button>`:''}
+  ${t.type==='chem'?`<div style="margin-top:10px"><small class="mu">NCC 供应商</small><input value="${esc(t.sup||'')}" placeholder="Gõ tên NCC / 名称 (lọc danh mục, hoặc đặt tên riêng)" autocomplete="off" oninput="supType('${t.id}',this.value)" style="width:100%;margin-top:4px;padding:10px;font-size:16px"><div class="chips" id="sc-${t.id}">${supChips(t.id,t.sup&&!(S.sups.includes(t.sup)||CAT.includes(t.sup))?t.sup:'')}</div></div>`:''}
   ${showR?`<div class="chips">${REASONS.map(r=>`<button class="chip ${t.reasons.includes(r[0])?'on':''}" onclick="tReason('${t.id}','${r[0]}')">${r[0]} <small style="color:inherit;opacity:.7">${r[1]}</small></button>`).join('')}</div>`:''}</div>`}
 function tabTruck(td,st){
  let h=`<div class="sh"><h2>收货 Nhận hàng · +1 xe</h2><button class="ghost" onclick="cfgDlg('types')">✎ Sửa nút</button></div>`;
@@ -561,7 +568,7 @@ function doSync(){
  for(const k in S.days)for(const [f,t] of KIND)for(const r of S.days[k][f]||[])if(r.u>(r.pu||0)){p[t].push(toRow(f,k,r));sent.rows.push({id:r.id,u:r.u})}
  setSt();
  rpc(p).then(res=>{busy=false;errN=0;
-  try{ack(sent);const ch=merge(res);persist();lastOk=Date.now();setSt();if(ch)softRender()}catch(e){errN++;errMsg=String(e);setSt()}
+  try{if(res&&Array.isArray(res.sups)&&res.sups.length){CAT=res.sups;try{localStorage.setItem('kholog.cat',JSON.stringify(CAT))}catch(e){}}ack(sent);const ch=merge(res);persist();lastOk=Date.now();setSt();if(ch)softRender()}catch(e){errN++;errMsg=String(e);setSt()}
   if(again){again=false;schedule(100)}},
  err=>{busy=false;errN++;errMsg=String(err&&err.message||err);setSt();schedule(Math.min(30000,3000*errN))})}
 setInterval(()=>{if(!document.hidden)schedule(0)},15000);
