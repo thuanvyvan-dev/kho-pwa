@@ -6,7 +6,7 @@
   var APP = window.APP || 'kho';
   // Gốc site (thư mục chứa shell.js) → link giữa các app: Hoá chất /kho/, Gia công /gc/, Cân /can/, Kho phế /can/kho/ (trong app Cân)
   var ROOT = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : new URL('../', location.href).href;
-  var URLS = { hc: ROOT + 'kho/', gc: ROOT + 'gc/', can: ROOT + 'can/', phe: ROOT + 'can/kho/' };
+  var URLS = { hc: ROOT + 'kho/', gc: ROOT + 'gc/', khi: ROOT + 'khi/', can: ROOT + 'can/', phe: ROOT + 'can/kho/' };
   var LS = 'KHO_PWA_CFG';
   // Nhận mọi dạng link Web App có /macros/s/<id>/ (dán cả link dài cũng được)
   function execOf_(v) { var m = String(v || '').match(/macros\/s\/([\w-]{20,})/); return m ? 'https://script.google.com/macros/s/' + m[1] + '/exec' : ''; }
