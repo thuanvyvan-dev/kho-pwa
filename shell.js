@@ -148,7 +148,7 @@
     var d = e.data;
     if (d && d.khoMsg === 'show-kho' && APP === 'can' && window.top === window) location.href = URLS.phe;
     if (d && d.khoMsg === 'back-guard') {
-      if (d.on && !backGuard) { try { history.pushState({ pwaGuard: 1 }, ''); backGuard = true; } catch (x) {} }
+      if (d.on && !backGuard) { try { history.pushState({ pwaGuard: 1 }, '', location.pathname + location.search + '#_b'); backGuard = true; } catch (x) {} }
       else if (!d.on && backGuard) { backGuard = false; ignorePop = true; try { history.back(); } catch (x) { ignorePop = false; } }
     }
     if (d && d.khoMsg === 'force-reload') {
