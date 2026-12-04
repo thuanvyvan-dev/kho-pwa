@@ -135,7 +135,7 @@ label{display:block;margin-top:12px;font-size:13px;color:var(--mu)}
 <div id="bb"></div>
 <div id="toast" style="position:fixed;left:50%;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:pre-line;text-align:center;z-index:99;font-size:14px"></div>
 <script>
-const KEY='kholog.v1',VER='@10';
+const KEY='kholog.v1',VER='@11';
 let ACTS=[
  {id:'recv',zh:'收货',vi:'Nhận hàng',c:'#1d4ed8',hide:1},
  {id:'coil',zh:'卸盘圆',vi:'Dỡ thép cuộn',c:'#6d28d9',hide:1},
@@ -638,13 +638,13 @@ function exportJson(){dl('kho-log-backup-'+view+'.json',new Blob([JSON.stringify
 function importDlg(){openDlg(`<b>还原 Restore</b><label>Chọn file backup .json</label><input type="file" accept=".json" onchange="doImport(this.files[0])"><div class="row" style="margin-top:14px"><button class="sp" onclick="dlg.close()">取消</button></div>`)}
 function doImport(f){if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o.days)throw 0;if(!confirm('Ghi đè dữ liệu hiện tại?'))return;S=norm(o);save();dlg.close();render()}).catch(()=>alert('File không hợp lệ'))}
 // ---- đồng bộ Google Sheet (chỉ hoạt động khi chạy trong Apps Script web app; mở file thường = chỉ lưu máy)
-const API=(()=>{try{const m=location.hash.match(/u=([^&]+)/);if(m){localStorage.setItem('kholog.api',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+location.search)}return localStorage.getItem('kholog.api')||''}catch(e){return ''}})();
+const API=(()=>{try{const m=location.hash.match(/u=([^&]+)/);if(m){const u=decodeURIComponent(m[1]);localStorage.setItem('kholog.api',u);try{const c=JSON.parse(localStorage.getItem('KHO_PWA_CFG')||'{}')||{};c.exec=u;localStorage.setItem('KHO_PWA_CFG',JSON.stringify(c))}catch(x){}history.replaceState(null,'',location.pathname+location.search)}let ex='';try{ex=JSON.parse(localStorage.getItem('KHO_PWA_CFG')||'{}').exec||''}catch(x){}return ex||localStorage.getItem('kholog.api')||''}catch(e){return ''}})();
 const IN_GAS=typeof google!=='undefined'&&google.script&&google.script.run;
 const GS=!!(IN_GAS||API);
 function rpc(p){
  if(IN_GAS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no).sync(p));
- return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(r=>r.json()).then(j=>{if(j&&j.error)throw new Error(j.error);return j})}
-function setApi(){const u=prompt('Dán link Web App (…/exec) của Apps Script:',API||'');if(u&&/^https:\/\/script\.google\.com\//.test(u.trim())){localStorage.setItem('kholog.api',u.trim());location.reload()}}
+ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'rpc',fn:'khoLogSync',args:[p],pin:'-'})}).then(r=>r.json()).then(j=>{if(j&&Object.prototype.hasOwnProperty.call(j,'ok')){if(!j.ok)throw new Error(j.e||'Lỗi');return j.r}if(j&&j.error)throw new Error(j.error);return j})}
+function setApi(){const u=prompt('Dán link Web App (…/exec) của Apps Script:',API||'');if(u&&/^https:\/\/script\.google\.com\//.test(u.trim())){const v=u.trim();localStorage.setItem('kholog.api',v);try{const c=JSON.parse(localStorage.getItem('KHO_PWA_CFG')||'{}')||{};c.exec=v;localStorage.setItem('KHO_PWA_CFG',JSON.stringify(c))}catch(x){}location.reload()}}
 const KIND=[['log','logs'],['trucks','trucks']];
 let busy=false,again=false,tm0,lastOk=0,errN=0,errMsg='';
 const hm=x=>x?T(x):'';
