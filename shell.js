@@ -142,14 +142,23 @@
     });
   }
 
-  // Trang Cân đứng riêng (không nằm trong Kho): "← Kho" → mở app Kho; hoặc force-reload từ nút @ver
+  // Trang Cân đứng riêng (không nằm trong Kho): "← Kho" → mở app Kho; hoặc force-reload từ nút @ver; hoặc back-guard cho swipe back
+  var backGuard = false, ignorePop = false;
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (d && d.khoMsg === 'show-kho' && APP === 'can' && window.top === window) location.href = URLS.phe;
+    if (d && d.khoMsg === 'back-guard') {
+      if (d.on && !backGuard) { try { history.pushState({ pwaGuard: 1 }, ''); backGuard = true; } catch (x) {} }
+      else if (!d.on && backGuard) { backGuard = false; ignorePop = true; try { history.back(); } catch (x) { ignorePop = false; } }
+    }
     if (d && d.khoMsg === 'force-reload') {
       if ('caches' in window) caches.delete(UI_CACHE).finally(function () { location.reload(); });
       else location.reload();
     }
+  });
+  window.addEventListener('popstate', function () {
+    if (ignorePop) { ignorePop = false; return; }
+    if (backGuard) { backGuard = false; var f = $('app'); if (f && f.contentWindow) f.contentWindow.postMessage({ khoMsg: 'back' }, '*'); }
   });
   $('upd').onclick = function () { location.reload(); };
   // Nút cài app (Chrome Android/máy tính): Chrome báo được phép cài → hiện nút to; đã cài/đang chạy dạng app thì không hiện
