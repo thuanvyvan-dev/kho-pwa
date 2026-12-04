@@ -147,7 +147,7 @@
     var d = e.data;
     if (d && d.khoMsg === 'show-kho' && APP === 'can' && window.top === window) location.href = URLS.phe;
     if (d && d.khoMsg === 'force-reload') {
-      if ('caches' in window) caches.open(UI_CACHE).then(function (c) { return c.delete(UI_KEY); }).finally(function () { location.reload(); });
+      if ('caches' in window) caches.delete(UI_CACHE).finally(function () { location.reload(); });
       else location.reload();
     }
   });
