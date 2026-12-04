@@ -160,6 +160,13 @@
     if (ignorePop) { ignorePop = false; return; }
     if (backGuard) { backGuard = false; var f = $('app'); if (f && f.contentWindow) f.contentWindow.postMessage({ khoMsg: 'back' }, '*'); }
   });
+  window.KHO_ON_BACK = function () {
+    try {
+      var f = $('app');
+      if (f && f.contentWindow && typeof f.contentWindow.KHO_CAN_BACK === 'function') return !!f.contentWindow.KHO_CAN_BACK();
+    } catch (e) {}
+    return false;
+  };
   $('upd').onclick = function () { location.reload(); };
   // Nút cài app (Chrome Android/máy tính): Chrome báo được phép cài → hiện nút to; đã cài/đang chạy dạng app thì không hiện
   var instEv = null;
