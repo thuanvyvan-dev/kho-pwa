@@ -100,6 +100,11 @@
     $('boot').style.display = 'none';
   }
 
+  function verOf_(html) {
+    var m = String(html || '').match(/id=["']khoVerMeta["'][^>]*content=["']([^"']*)["']/i);
+    return m ? m[1] : '';
+  }
+
   function fetchUi() {
     return fetch(cfg.exec + '?p=ui&app=' + APP, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -125,7 +130,11 @@
             if (il && /Đang mở dữ liệu kho/i.test(il.textContent || '')) stuck = true;
           } catch (e) {}
           if (stuck) mount(t);
-          else $('upd').style.display = 'block';   // bản mới: lần mở sau tự dùng, hoặc chạm để dùng ngay
+          else {
+            var ov = verOf_(old), nv = verOf_(t);
+            if (nv) $('upd').textContent = '🔄 Bản mới @' + nv + (ov ? ' (đang @' + ov + ')' : '') + ' — chạm để dùng';
+            $('upd').style.display = 'block';   // bản mới: lần mở sau tự dùng, hoặc chạm để dùng ngay
+          }
         }
       }, function (e) {
         if (!old) { $('boot').textContent = '❌ Không tải được giao diện: ' + e.message + ' — kiểm tra mạng rồi mở lại.'; }
@@ -133,10 +142,14 @@
     });
   }
 
-  // Trang Cân đứng riêng (không nằm trong Kho): "← Kho" → mở app Kho
+  // Trang Cân đứng riêng (không nằm trong Kho): "← Kho" → mở app Kho; hoặc force-reload từ nút @ver
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (d && d.khoMsg === 'show-kho' && APP === 'can' && window.top === window) location.href = URLS.phe;
+    if (d && d.khoMsg === 'force-reload') {
+      if ('caches' in window) caches.open(UI_CACHE).then(function (c) { return c.delete(UI_KEY); }).finally(function () { location.reload(); });
+      else location.reload();
+    }
   });
   $('upd').onclick = function () { location.reload(); };
   // Nút cài app (Chrome Android/máy tính): Chrome báo được phép cài → hiện nút to; đã cài/đang chạy dạng app thì không hiện
