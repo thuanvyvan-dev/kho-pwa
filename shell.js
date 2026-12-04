@@ -175,6 +175,17 @@
   window.addEventListener('appinstalled', function () { instEv = null; if ($('inst')) $('inst').style.display = 'none'; });
   if ($('inst')) $('inst').onclick = function () { if (!instEv) return; instEv.prompt(); instEv.userChoice.then(function () { instEv = null; $('inst').style.display = 'none'; }); };
 
+  // Chốt vuốt Back trên Android ở cửa sổ top PWA: gọi KHO_HANDLE_BACK_() trong iframe (đóng modal / về màn chính / vuốt 2 lần mới thoát)
+  try { history.replaceState({ pwaRoot: 1 }, ''); history.pushState({ pwaGuard: 1 }, ''); } catch (e) {}
+  window.addEventListener('popstate', function () {
+    var f = $('app'), cw = f && f.contentWindow;
+    if (cw && typeof cw.KHO_HANDLE_BACK_ === 'function') {
+      if (cw.KHO_HANDLE_BACK_()) {
+        try { history.pushState({ pwaGuard: 1 }, ''); } catch (e) {}
+        return;
+      }
+    }
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   if (!cfg.exec) setup('');
   else start();
