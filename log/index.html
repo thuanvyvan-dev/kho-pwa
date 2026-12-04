@@ -48,10 +48,14 @@ button:disabled{opacity:.45}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media (min-width:540px){.grid{grid-template-columns:repeat(3,1fr)}}
-.grid.many{grid-template-columns:repeat(3,1fr)}
-@media (min-width:540px){.grid.many{grid-template-columns:repeat(4,1fr)}}
-.grid.many .act{min-height:50px;padding:6px 8px}
-.grid.many .act b{font-size:14.5px}
+.grid.many{grid-template-columns:repeat(2,1fr)}
+@media (min-width:540px){.grid.many{grid-template-columns:repeat(3,1fr)}}
+.grid.many .act{min-height:48px;padding:7px 9px}
+.grid.many .act b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.grid.many .act small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;-webkit-line-clamp:1}
+.tbar{display:flex;gap:6px;margin-bottom:8px}
+.tbar button{flex:1;min-height:36px;padding:4px 8px;font-size:13px;font-weight:700;border-radius:10px}
+.tbar button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .act{min-height:68px;padding:8px 10px;text-align:left;border-left:6px solid var(--c);display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.2}
 .act b{font-size:17px;font-weight:700}
 .act small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
@@ -258,6 +262,12 @@ const EXP={};
 function setType(id,ty){const t=truck(id);t.type=t.type===ty?null:ty;save();render()}
 function setSup(id,v){const t=truck(id);t.sup=v.trim();if(t.sup&&!S.sups.includes(t.sup))S.sups.unshift(t.sup);S.sups=S.sups.slice(0,30);save()}
 function truck(id){return day().trucks.find(t=>t.id===id)}
+// ---- NCC hóa chất: danh sách từ DM_HOA_CHAT (server) + tên gõ tay
+let CAT=(()=>{try{return JSON.parse(localStorage.getItem('kholog.cat'))||[]}catch(e){return []}})();
+function supList(q){q=(q||'').trim().toLowerCase();const seen={},all=[];S.sups.concat(CAT).forEach(x=>{if(x&&!seen[x]){seen[x]=1;all.push(x)}});return (q?all.filter(x=>x.toLowerCase().includes(q)):all).slice(0,q?12:10)}
+function supChips(id,q){const t=truck(id);return supList(q).map(x=>`<button type="button" class="chip ${t&&t.sup===x?'on':''}" data-v="${esc(x)}" onclick="pickSup('${id}',this.dataset.v)">${esc(x)}</button>`).join('')}
+function pickSup(id,v){const t=truck(id);if(!t)return;if(t.sup===v){setSup(id,'')}else setSup(id,v);render()}
+function supType(id,v){setSup(id,v);const c=document.getElementById('sc-'+id);if(c)c.innerHTML=supChips(id,v)}
 function tStep(id){const t=truck(id),now=Date.now();if(stage(t)==='done')return;
  t.end=t.wout=t.done=now;
  let closedLogId=null;
@@ -407,15 +417,65 @@ function truckCard(t,td){
   <div class="big ${over?'bad ':''}${en?'':'tu'}" ${en?'':'data-s="'+a+'"'}>${D(u)}</div><small>${s==='done'?T(a)+'–'+T(en):'进行中 Đang nhận'}</small>
   ${over?`<div class="bad" style="font-weight:700;margin-top:6px">⚠ 超标准 vượt chuẩn ${STD}' → +${u-STD}'</div>`:''}
   ${td&&s!=='done'?`<button class="ok full" style="margin-top:10px;min-height:54px;font-size:18px" onclick="tStep('${t.id}')">✔ 完成 Xong</button>`:''}
+  ${t.type==='chem'?`<div style="margin-top:10px"><small class="mu">NCC 供应商</small><input value="${esc(t.sup||'')}" placeholder="Gõ tên NCC / 名称 (lọc danh mục, hoặc đặt tên riêng)" autocomplete="off" oninput="supType('${t.id}',this.value)" style="width:100%;margin-top:4px;padding:10px;font-size:16px"><div class="chips" id="sc-${t.id}">${supChips(t.id,t.sup&&!(S.sups.includes(t.sup)||CAT.includes(t.sup))?t.sup:'')}</div></div>`:''}
   ${showR?`<div class="chips">${REASONS.map(r=>`<button class="chip ${t.reasons.includes(r[0])?'on':''}" onclick="tReason('${t.id}','${r[0]}')">${r[0]} <small style="color:inherit;opacity:.7">${r[1]}</small></button>`).join('')}</div>`:''}</div>`}
+// Danh mục NCC chuẩn đồng bộ từ ERP (192.168.2.41) & Kho: [id, Tên gọn Việt, Tên Trung / Loại hàng, cần cân, màu]
+const ERP_SUPS=[
+ ['erp_sl','Thắng Lợi','胜利 · Thép cuộn',1,'#7c3aed'],
+ ['erp_csvc','CSVC','中钢 · Đai thép',1,'#0891b2'],
+ ['erp_gmaz','GMAZ','颗粒 · Hạt nhựa',1,'#2563eb'],
+ ['erp_gc','Gia Công','外发烤漆 · Sơn ngoài',0,'#4f46e5'],
+ ['erp_cl','Thành Long','成龙 · Giấy phế',1,'#ca8a04'],
+ ['erp_sv','Sao Việt','越星 · Bùn thải',1,'#65a30d'],
+ ['erp_sp','Sắt Phế','废铁 · Phế liệu',1,'#57534e'],
+ ['erp_mt','Minh Thành','明诚 · Hóa chất',1,'#db2777'],
+ ['erp_ft','Fongtech','风轩 · Axit/Kiềm',1,'#e11d48'],
+ ['erp_yf','Tân Yufeng','新裕丰 · Xi mạ',1,'#9333ea'],
+ ['erp_bh','Ba Hữu','三友 · Hóa chất',1,'#c026d3'],
+ ['erp_da','Đông Á (FABLE)','东亚 · Dầu mỡ',1,'#0284c7'],
+ ['erp_bl','Bảo Lâm','宝林 · Mực in',1,'#0d9488'],
+ ['erp_hs','Hong Sheng','鸿盛 · Bột sơn',1,'#d97706'],
+ ['erp_np','Noroo-Nanpao','南宝 · Bột sơn',1,'#ea580c'],
+ ['erp_bnp','Bảo Nam Phát','宝南发 · Axit',1,'#dc2626'],
+ ['erp_ktd','Kim Tín Đạt','金信达 · Axit/NaOH',1,'#b91c1c'],
+ ['erp_tn','Thái Nguyên','泰源 · Khí Argon',0,'#06b6d4'],
+ ['erp_ls','Long Sơn','龙山 · Khí Oxy/C2H2',0,'#0284c7'],
+ ['erp_vtg','VT Gas','液化气 · Khí LPG',0,'#f59e0b'],
+ ['erp_tp','Tín Phát','信发 · Sơn',1,'#16a34a'],
+ ['erp_ph','Phú Hạo','富豪 · Sơn 410#',1,'#15803d'],
+ ['erp_dp','Đại Phong','大丰 · Đường trắng',1,'#64748b'],
+ ['erp_vh','Vạn Hoa','万华 · Kali Clorua',1,'#475569'],
+ ['erp_am','Amer','安美 · Chống rỉ P2',1,'#0f766e'],
+ ['erp_kdh','Kim Đạt Hồng','金达鸿 · HCl/NaOH',1,'#991b1b'],
+ ['erp_uv','Ưu Việt','优越 · CrO3',1,'#7e22ce'],
+ ['erp_ht','Hạo Tỷ','浩汜 · Dầu mạ',1,'#0369a1'],
+ ['erp_sh','Sáng Hâm','创鑫 · Dầu AW68',1,'#1d4ed8']
+];
+let TMODE='erp';
 function filterTypes(q){
  q=String(q||'').trim().toLowerCase();
- document.querySelectorAll('#tgrid .act').forEach(b=>{b.style.display=!q||b.textContent.toLowerCase().includes(q)?'':'none'});
+ document.querySelectorAll('#tgrid .act').forEach(b=>{
+  const hay=(b.getAttribute('data-q')||b.textContent||'').toLowerCase();
+  b.style.display=!q||hay.includes(q)?'':'none';
+ });
+}
+function pickErpSup(id){
+ const e=ERP_SUPS.find(x=>x[0]===id); if(!e)return;
+ let ex=TYPES.find(x=>x[0]===id||(!x[5]&&x[1].toLowerCase()===e[1].toLowerCase()));
+ if(!ex){
+  TYPES.push([e[0],e[1],e[2],e[3],e[4],0]);
+  S.cfg.types=TYPES;rebuild();persist();
+  ex=TYPES[TYPES.length-1];
+ }
+ addTruck(ex[0]);
 }
 function quickAddType(){
  const inp=document.getElementById('tq'),name=(inp?inp.value:'').trim();
  if(!name){inp&&inp.focus();return}
- const ex=TYPES.find(x=>!x[5]&&(x[1].toLowerCase()===name.toLowerCase()||x[2].toLowerCase()===name.toLowerCase()));
+ const q=name.toLowerCase();
+ const erpHit=ERP_SUPS.find(x=>x[1].toLowerCase()===q||x[2].toLowerCase().includes(q));
+ if(erpHit){if(inp)inp.value='';pickErpSup(erpHit[0]);return}
+ const ex=TYPES.find(x=>!x[5]&&(x[1].toLowerCase()===q||x[2].toLowerCase()===q));
  if(ex){if(inp)inp.value='';addTruck(ex[0]);return}
  const c=genColor(TYPES.map(x=>x[4]));
  TYPES.push(['c'+uid(),name,'',1,c,0]);
@@ -430,8 +490,13 @@ function tabTruck(td,st){
  h+=`<div class="sh"><h2>收货 Nhận hàng · +1 xe</h2><button class="ghost" onclick="cfgDlg('types')">✎ Sửa nút</button></div>`;
  const vis=TYPES.filter(x=>!x[5]);
  if(td){
-  h+=`<div class="row" style="gap:6px;margin-bottom:8px"><input id="tq" placeholder="🔍 Tìm hoặc gõ NCC mới…" oninput="filterTypes(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddType()}" style="min-height:40px;padding:8px 10px"><button type="button" class="pri" style="min-height:40px;padding:0 12px;white-space:nowrap" onclick="quickAddType()">＋ Thêm NCC</button></div>`;
-  h+=`<div id="tgrid" class="grid${vis.length>8?' many':''}">${vis.map(x=>`<button class="act" style="--c:${TC[x[0]]}" onclick="addTruck('${x[0]}')"><b>${esc(x[1])}</b><small>${esc(x[2]||'+1 xe')}</small></button>`).join('')}</div>`;
+  h+=`<div class="tbar"><button type="button" class="${TMODE==='erp'?'on':''}" onclick="TMODE='erp';render()">📋 NCC chuẩn ERP (${ERP_SUPS.length})</button><button type="button" class="${TMODE==='mine'?'on':''}" onclick="TMODE='mine';render()">⭐ Nút của tôi (${vis.length})</button></div>`;
+  h+=`<div class="row" style="gap:6px;margin-bottom:8px"><input id="tq" placeholder="🔍 Gõ tên Việt / Trung (vd: minh, hong, thep)…" oninput="filterTypes(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddType()}" style="min-height:40px;padding:8px 10px"><button type="button" class="pri" style="min-height:40px;padding:0 12px;white-space:nowrap" onclick="quickAddType()">＋ Thêm</button></div>`;
+  if(TMODE==='erp'){
+   h+=`<div id="tgrid" class="grid many">${ERP_SUPS.map(x=>`<button class="act" data-q="${esc(x[1]+' '+x[2])}" style="--c:${x[4]}" onclick="pickErpSup('${x[0]}')"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>`;
+  }else{
+   h+=`<div id="tgrid" class="grid many">${vis.map(x=>`<button class="act" data-q="${esc(x[1]+' '+x[2])}" style="--c:${TC[x[0]]}" onclick="addTruck('${x[0]}')"><b>${esc(x[1])}</b><small>${esc(x[2]||'+1 xe')}</small></button>`).join('')}</div>`;
+  }
  }
  h+=`<button class="full" style="margin:10px 0" onclick="backTruckDlg()">＋ 补录车辆 Thêm xe bù</button>`;
  done0.forEach(t=>{h+=truckCard(t,td)});
@@ -620,7 +685,7 @@ function doSync(){
  for(const k in S.days)for(const [f,t] of KIND)for(const r of S.days[k][f]||[])if(r.u>(r.pu||0)){p[t].push(toRow(f,k,r));sent.rows.push({id:r.id,u:r.u})}
  setSt();
  rpc(p).then(res=>{busy=false;errN=0;
-  try{ack(sent);const ch=merge(res);persist();lastOk=Date.now();setSt();if(ch)softRender()}catch(e){errN++;errMsg=String(e);setSt()}
+  try{if(res&&Array.isArray(res.sups)&&res.sups.length){CAT=res.sups;try{localStorage.setItem('kholog.cat',JSON.stringify(CAT))}catch(e){}}ack(sent);const ch=merge(res);persist();lastOk=Date.now();setSt();if(ch)softRender()}catch(e){errN++;errMsg=String(e);setSt()}
   if(again){again=false;schedule(100)}},
  err=>{busy=false;errN++;errMsg=String(err&&err.message||err);setSt();schedule(Math.min(30000,3000*errN))})}
 setInterval(()=>{if(!document.hidden)schedule(0)},15000);
