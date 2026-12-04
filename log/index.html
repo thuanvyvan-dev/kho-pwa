@@ -48,6 +48,10 @@ button:disabled{opacity:.45}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media (min-width:540px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid.many{grid-template-columns:repeat(3,1fr)}
+@media (min-width:540px){.grid.many{grid-template-columns:repeat(4,1fr)}}
+.grid.many .act{min-height:50px;padding:6px 8px}
+.grid.many .act b{font-size:14.5px}
 .act{min-height:68px;padding:8px 10px;text-align:left;border-left:6px solid var(--c);display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.2}
 .act b{font-size:17px;font-weight:700}
 .act small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
@@ -127,29 +131,29 @@ label{display:block;margin-top:12px;font-size:13px;color:var(--mu)}
 <div id="bb"></div>
 <div id="toast" style="position:fixed;left:50%;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:pre-line;text-align:center;z-index:99;font-size:14px"></div>
 <script>
-const KEY='kholog.v1';
+const KEY='kholog.v1',VER='@10';
 let ACTS=[
- {id:'recv',zh:'收货',vi:'Nhận hàng',c:'#2563eb',hide:1},
- {id:'coil',zh:'卸盘圆',vi:'Dỡ thép cuộn',c:'#7c3aed',hide:1},
- {id:'strap',zh:'卸铁带',vi:'Dỡ đai thép',c:'#0891b2',hide:1},
- {id:'tag',zh:'挂标识卡',vi:'Ghi thẻ nhận dạng (hậu nhận hàng)',c:'#2563eb'},
- {id:'issue',zh:'发料',vi:'Cấp phát',c:'#16a34a'},
- {id:'count',zh:'盘点',vi:'Kiểm kê',c:'#ca8a04'},
- {id:'sys',zh:'录入系统',vi:'Nhập hệ thống',c:'#64748b',hide:1},
- {id:'doc',zh:'入库单据/录入',vi:'Phiếu nhập kho · nhập hệ thống',c:'#0d9488'},
- {id:'rpt',zh:'做报告',vi:'Làm báo cáo',c:'#4f46e5'},
- {id:'tidy',zh:'整理货位',vi:'Sắp xếp kho',c:'#65a30d'},
- {id:'clean',zh:'5S清洁',vi:'Dọn dẹp vệ sinh',c:'#0ea5e9'},
- {id:'talk',zh:'沟通联系',vi:'Liên hệ/điện thoại',c:'#a855f7'},
- {id:'meet',zh:'开会',vi:'Họp',c:'#f43f5e'},
- {id:'walk',zh:'厂区步行',vi:'Đi bộ chuyển xưởng',c:'#d97706',hide:1},
- {id:'wfork',zh:'等叉车',vi:'Chờ xe nâng',c:'#dc2626',w:1,hide:1},
- {id:'wslot',zh:'等货位',vi:'Chờ vị trí kho',c:'#ea580c',w:1,hide:1},
- {id:'wman',zh:'等人手',vi:'Chờ nhân lực',c:'#e11d48',w:1,hide:1},
- {id:'wsup',zh:'等供应商',vi:'Chờ NCC',c:'#be123c',w:1,hide:1},
- {id:'scrap',zh:'称废料',vi:'Cân phế liệu',c:'#78716c'},
- {id:'rest',zh:'休息',vi:'Nghỉ',c:'#94a3b8'},
- {id:'other',zh:'其他',vi:'Khác',c:'#475569'}];
+ {id:'recv',zh:'收货',vi:'Nhận hàng',c:'#1d4ed8',hide:1},
+ {id:'coil',zh:'卸盘圆',vi:'Dỡ thép cuộn',c:'#6d28d9',hide:1},
+ {id:'strap',zh:'卸铁带',vi:'Dỡ đai thép',c:'#0e7490',hide:1},
+ {id:'tag',zh:'挂标识卡',vi:'Ghi thẻ nhận dạng (hậu nhận hàng)',c:'#0369a1'},
+ {id:'issue',zh:'发料',vi:'Cấp phát',c:'#15803d'},
+ {id:'count',zh:'盘点',vi:'Kiểm kê',c:'#b45309'},
+ {id:'sys',zh:'录入系统',vi:'Nhập hệ thống',c:'#475569',hide:1},
+ {id:'doc',zh:'入库单据/录入',vi:'Phiếu nhập kho · nhập hệ thống',c:'#0f766e'},
+ {id:'rpt',zh:'做报告',vi:'Làm báo cáo',c:'#4338ca'},
+ {id:'tidy',zh:'整理货位',vi:'Sắp xếp kho',c:'#4d7c0f'},
+ {id:'clean',zh:'5S清洁',vi:'Dọn dẹp vệ sinh',c:'#0284c7'},
+ {id:'talk',zh:'沟通联系',vi:'Liên hệ/điện thoại',c:'#9333ea'},
+ {id:'meet',zh:'开会',vi:'Họp',c:'#be185d'},
+ {id:'walk',zh:'厂区步行',vi:'Đi bộ chuyển xưởng',c:'#c2410c',hide:1},
+ {id:'wfork',zh:'等叉车',vi:'Chờ xe nâng',c:'#b91c1c',w:1,hide:1},
+ {id:'wslot',zh:'等货位',vi:'Chờ vị trí kho',c:'#9a3412',w:1,hide:1},
+ {id:'wman',zh:'等人手',vi:'Chờ nhân lực',c:'#9f1239',w:1,hide:1},
+ {id:'wsup',zh:'等供应商',vi:'Chờ NCC',c:'#881337',w:1,hide:1},
+ {id:'scrap',zh:'称废料',vi:'Cân phế liệu',c:'#57534e'},
+ {id:'rest',zh:'休息',vi:'Nghỉ',c:'#334155'},
+ {id:'other',zh:'其他',vi:'Khác',c:'#3f3f46'}];
 let A=Object.fromEntries(ACTS.map(a=>[a.id,a]));
 const an=e=>e.act==='other'&&e.to?e.to:A[e.act].zh;
 const anv=e=>e.act==='other'&&e.to?'':A[e.act].vi;
@@ -189,6 +193,28 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function toMs(k,hhmm){const [y,m,d]=k.split('-').map(Number),[h,mi]=hhmm.split(':').map(Number);return new Date(y,m-1,d,h,mi).getTime()}
 
 
+// ---- bộ sinh màu tương phản cao (WCAG >= 4.5:1 trên nền trắng), không trùng nhau ----
+function hex2rgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||''));if(!m)return [71,85,105];const n=parseInt(m[1],16);return [(n>>16)&255,(n>>8)&255,n&255]}
+function rgb2hex(r,g,b){return '#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('')}
+function hsl2rgb(h,s,l){h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)]}
+function relLum(r,g,b){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)}
+function colorDist(a,b){const rm=(a[0]+b[0])/2,dr=a[0]-b[0],dg=a[1]-b[1],db=a[2]-b[2];return Math.sqrt((2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db)}
+function genColor(usedHexes){
+ const used=(usedHexes||[]).map(x=>String(x||'').toLowerCase()),uRgb=used.map(hex2rgb);
+ let best='#1d4ed8',bestD=-1,seed=Math.random()*360;
+ for(let i=0;i<64;i++){
+  const h=(seed+i*137.508)%360,s=0.58+(i%4)*0.08,l=0.26+(i%5)*0.05;
+  const rgb=hsl2rgb(h,s,l),lum=relLum(rgb[0],rgb[1],rgb[2]);
+  if(lum>0.183||lum<0.035)continue;
+  const hx=rgb2hex(rgb[0],rgb[1],rgb[2]).toLowerCase();
+  if(used.includes(hx))continue;
+  const d=uRgb.length?Math.min(...uRgb.map(u=>colorDist(rgb,u))):999;
+  if(d>bestD){bestD=d;best=hx}
+ }
+ return best;
+}
+function recolorAll(arr,getC,setC){const used=[];arr.forEach(it=>{const c=genColor(used);used.push(c);setC(it,c)})}
+
 // ---- nút tuỳ chỉnh (Công việc / Nhận hàng): lưu trong S.cfg, đi theo Backup
 const sid=z=>'s'+[...z].map(c=>c.charCodeAt(0).toString(36)).join('');
 function rebuild(){A=Object.fromEntries(ACTS.map(a=>[a.id,a]));TC={};TYPES.forEach(x=>TC[x[0]]=x[4]||'#475569');TC.recv=TC.recv||'#475569'}
@@ -196,16 +222,17 @@ function applyCfg(){const c=S.cfg||{};
  if(Array.isArray(c.acts)){const have=new Set(c.acts.map(a=>a.id));ACTS=c.acts.concat(ACTS.filter(a=>!have.has(a.id)))}
  if(Array.isArray(c.types)){const have=new Set(c.types.map(x=>x[0]));TYPES=c.types.concat(TYPES.filter(x=>!have.has(x[0])))}
  rebuild()}
-function autoAct(z){if(!z||z==='其他')return A.other;let a=A[sid(z)];if(!a){a={id:sid(z),zh:z,vi:'',c:'#475569',hide:1};ACTS.push(a);S.cfg.acts=ACTS;rebuild()}return a}
-function autoType(z){if(!z)return null;const id=sid(z);let x=TYPES.find(t=>t[0]===id);if(!x){x=[id,z,'',1,'#475569',1];TYPES.push(x);S.cfg.types=TYPES;rebuild()}return x}
+function autoAct(z){if(!z||z==='其他')return A.other;let a=A[sid(z)];if(!a){a={id:sid(z),zh:z,vi:'',c:genColor(ACTS.map(x=>x.c)),hide:1};ACTS.push(a);S.cfg.acts=ACTS;rebuild()}return a}
+function autoType(z){if(!z)return null;const id=sid(z);let x=TYPES.find(t=>t[0]===id);if(!x){x=[id,z,'',1,genColor(TYPES.map(t=>t[4])),1];TYPES.push(x);S.cfg.types=TYPES;rebuild()}return x}
 applyCfg();
 let CD=null,CK='';
 function cfgDlg(k){CK=k;CD=k==='acts'?ACTS.map(a=>({id:a.id,zh:a.zh,vi:a.vi,c:a.c,w:a.w,hide:!!a.hide,hz:a.hide&&a.id!=='other'})):TYPES.map(x=>({id:x[0],zh:x[1],vi:x[2],w:x[3],c:x[4]||'#475569',hide:!!x[5]}));cfgDraw()}
+function cfgRowHtml(it,i){const k=CK;return '<div class="row" style="gap:5px;margin-top:8px;opacity:'+(it.hide?.45:1)+'"><input type="color" value="'+it.c+'" oninput="CD['+i+'].c=this.value" style="width:34px;padding:0;flex:none"><input value="'+esc(it.zh)+'" oninput="CD['+i+'].zh=this.value" onkeydown="if(event.key===\'Enter\'){event.preventDefault();if('+i+'===CD.length-1)cfgAdd()}" placeholder="中文" style="width:26%;min-width:0"><input class="sp" value="'+esc(it.vi)+'" oninput="CD['+i+'].vi=this.value" onkeydown="if(event.key===\'Enter\'){event.preventDefault();if('+i+'===CD.length-1)cfgAdd()}" placeholder="Tiếng Việt" style="min-width:0">'+(k==='types'?'<label title="Cân 2 chiều" style="flex:none"><input type="checkbox" '+(it.w?'checked':'')+' onchange="CD['+i+'].w=this.checked?1:0">⚖</label>':'')+'<button type="button" class="sq" onclick="cfgMv('+i+',-1)">▲</button><button type="button" class="sq" onclick="cfgMv('+i+',1)">▼</button>'+(it.id==='other'?'':'<button type="button" class="sq" onclick="CD['+i+'].hide=!CD['+i+'].hide;cfgDraw()">'+(it.hide?'👁':'✕')+'</button>')+'</div>'}
 function cfgDraw(){const k=CK,st=dlg.open?dlg.scrollTop:0;
- const h='<form onsubmit="cfgSave();return false"><b>✎ '+(k==='acts'?'工作 Nút Công việc':'收货 Nút Nhận hàng')+'</b><small class="mu"> ▲▼ đổi chỗ · ✕ ẩn · 👁 hiện lại</small><div>'+CD.map((it,i)=>'<div class="row" style="gap:5px;margin-top:8px;opacity:'+(it.hide?.45:1)+'"><input type="color" value="'+it.c+'" oninput="CD['+i+'].c=this.value" style="width:34px;padding:0;flex:none"><input value="'+esc(it.zh)+'" oninput="CD['+i+'].zh=this.value" placeholder="中文" style="width:26%;min-width:0"><input class="sp" value="'+esc(it.vi)+'" oninput="CD['+i+'].vi=this.value" placeholder="Tiếng Việt" style="min-width:0">'+(k==='types'?'<label title="Cân 2 chiều" style="flex:none"><input type="checkbox" '+(it.w?'checked':'')+' onchange="CD['+i+'].w=this.checked?1:0">⚖</label>':'')+'<button type="button" class="sq" onclick="cfgMv('+i+',-1)">▲</button><button type="button" class="sq" onclick="cfgMv('+i+',1)">▼</button>'+(it.id==='other'?'':'<button type="button" class="sq" onclick="CD['+i+'].hide=!CD['+i+'].hide;cfgDraw()">'+(it.hide?'👁':'✕')+'</button>')+'</div>').join('')+'</div><button type="button" style="width:100%;margin-top:10px" onclick="cfgAdd()">＋ Thêm nút mới</button><div class="row" style="margin-top:12px"><button type="button" class="sp" onclick="dlg.close()">取消</button><button class="sp pri">✔ 保存 Lưu</button></div></form>';
+ const h='<form onsubmit="cfgSave();return false"><div class="row"><b>✎ '+(k==='acts'?'工作 Nút Công việc':'收货 Nút Nhận hàng')+'</b><span class="sp"></span><button type="button" class="ghost" onclick="recolorAll(CD,x=>x.c,(x,c)=>{x.c=c});cfgDraw()">🎨 Tự đổi màu</button></div><small class="mu"> ▲▼ đổi chỗ · ✕ ẩn · 👁 hiện lại · Enter ở dòng cuối để thêm tiếp</small><div id="cfgList">'+CD.map(cfgRowHtml).join('')+'</div><button type="button" style="width:100%;margin-top:10px" onclick="cfgAdd()">＋ Thêm nút mới</button><div class="row" style="margin-top:12px"><button type="button" class="sp" onclick="dlg.close()">取消</button><button class="sp pri">✔ 保存 Lưu</button></div></form>';
  if(dlg.open)dlg.innerHTML=h;else openDlg(h);dlg.scrollTop=st}
 function cfgMv(i,d){const j=i+d;if(j<0||j>=CD.length)return;[CD[i],CD[j]]=[CD[j],CD[i]];cfgDraw()}
-function cfgAdd(){CD.push({id:'c'+uid(),zh:'',vi:'',c:'#2563eb',w:1,hide:false,nw:1});cfgDraw();const l=dlg.querySelectorAll('input[placeholder="中文"]');l.length&&l[l.length-1].focus()}
+function cfgAdd(){const i=CD.length;CD.push({id:'c'+uid(),zh:'',vi:'',c:genColor(CD.map(x=>x.c)),w:1,hide:false,nw:1});const list=document.getElementById('cfgList');if(list){list.insertAdjacentHTML('beforeend',cfgRowHtml(CD[i],i));const ins=list.querySelectorAll('input[placeholder="中文"]');if(ins.length){ins[ins.length-1].focus();ins[ins.length-1].scrollIntoView({block:'nearest'})}}else{cfgDraw();const l=dlg.querySelectorAll('input[placeholder="中文"]');l.length&&l[l.length-1].focus()}}
 function cfgSave(){const L=CD.filter(it=>!(it.nw&&!it.zh.trim()&&!it.vi.trim()));
  L.forEach(it=>{it.zh=it.zh.trim()||it.vi.trim();it.vi=it.vi.trim()});
  if(CK==='acts'){ACTS=L.map(it=>{const o={id:it.id,zh:it.zh,vi:it.vi,c:it.c};if(it.w)o.w=1;if(it.hide)o.hide=1;return o});S.cfg.acts=ACTS}
@@ -222,24 +249,20 @@ function startAct(id){if(!isToday())return;const now=Date.now(),a=day().log.find
 function stopAct(){const a=closeActive();save();render();if(a)bbStop(a.id)}
 function addTruck(type,at,endAt){const ts=day().trucks,id=uid(),now=at||Date.now(),n=ts.filter(x=>x.type===type).reduce((m,x)=>Math.max(m,x.n||x.no||0),0)+1;
  ts.push({id,no:ts.reduce((m,t)=>Math.max(m,t.no||0),0)+1,n,sup:'',type,m:1,arrive:now,win:now,start:now,end:endAt||null,wout:endAt||null,done:endAt||null,reasons:[]});
- if(!at&&isToday()){const a=day().log.find(e=>!e.end);if(!a||a.act!=='recv'){closeActive(now);day().log.push({id:uid(),act:'recv',start:now,end:null})}}
- save();render();if(!at){const ty=tyOf({type});toast('▶ '+ty[1]+' '+n+' · 开始 '+T(now)+'\n'+ty[2]+' '+n+' bắt đầu')}return id}
+ let logId=null,prevLogId=null;
+ if(!at&&isToday()){const a=day().log.find(e=>!e.end);if(!a||a.act!=='recv'){const pv=closeActive(now);prevLogId=pv?pv.id:null;logId=uid();day().log.push({id:logId,act:'recv',start:now,end:null})}}
+ save();render();if(!at){const ty=tyOf({type});toast('▶ '+ty[1]+' '+n+' · 开始 '+T(now)+'\n'+ty[2]+' '+n+' bắt đầu');if(isToday())bbTruckStart(id,logId,prevLogId)}return id}
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.opacity=1;try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2200)}
 function tname(t){return tyOf(t)[1]+' '+(t.n||t.no||'')}
 const EXP={};
 function setType(id,ty){const t=truck(id);t.type=t.type===ty?null:ty;save();render()}
 function setSup(id,v){const t=truck(id);t.sup=v.trim();if(t.sup&&!S.sups.includes(t.sup))S.sups.unshift(t.sup);S.sups=S.sups.slice(0,30);save()}
 function truck(id){return day().trucks.find(t=>t.id===id)}
-// ---- NCC hóa chất: danh sách từ DM_HOA_CHAT (server) + tên gõ tay
-let CAT=(()=>{try{return JSON.parse(localStorage.getItem('kholog.cat'))||[]}catch(e){return []}})();
-function supList(q){q=(q||'').trim().toLowerCase();const seen={},all=[];S.sups.concat(CAT).forEach(x=>{if(x&&!seen[x]){seen[x]=1;all.push(x)}});return (q?all.filter(x=>x.toLowerCase().includes(q)):all).slice(0,q?12:10)}
-function supChips(id,q){const t=truck(id);return supList(q).map(x=>`<button type="button" class="chip ${t&&t.sup===x?'on':''}" data-v="${esc(x)}" onclick="pickSup('${id}',this.dataset.v)">${esc(x)}</button>`).join('')}
-function pickSup(id,v){const t=truck(id);if(!t)return;if(t.sup===v){setSup(id,'')}else setSup(id,v);render()}
-function supType(id,v){setSup(id,v);const c=document.getElementById('sc-'+id);if(c)c.innerHTML=supChips(id,v)}
 function tStep(id){const t=truck(id),now=Date.now();if(stage(t)==='done')return;
  t.end=t.wout=t.done=now;
- if(isToday()&&!day().trucks.some(x=>x.id!==id&&stage(x)!=='done')){const a=day().log.find(e=>!e.end);if(a&&a.act==='recv')a.end=now}
- save();render();const a=t.win||t.start||t.arrive;toast('✔ '+tname(t)+' '+T(a)+'–'+T(now)+' ('+D(mins(a,now))+')')}
+ let closedLogId=null;
+ if(isToday()&&!day().trucks.some(x=>x.id!==id&&stage(x)!=='done')){const a=day().log.find(e=>!e.end);if(a&&a.act==='recv'){a.end=now;closedLogId=a.id}}
+ save();render();const a=t.win||t.start||t.arrive;toast('✔ '+tname(t)+' '+T(a)+'–'+T(now)+' ('+D(mins(a,now))+')');if(isToday())bbTruckEnd(id,closedLogId)}
 function tReason(id,r){const t=truck(id),i=t.reasons.indexOf(r);i<0?t.reasons.push(r):t.reasons.splice(i,1);save();render()}
 function tDel(id){if(!confirm('删除这辆车? Xoá xe này?'))return;day().trucks=day().trucks.filter(t=>t.id!==id);save();render()}
 function shift(n){bbHide();const [y,m,d]=view.split('-').map(Number);view=dk(new Date(y,m-1,d+n).getTime());render()}
@@ -289,7 +312,7 @@ function boardDraw(k){
  g.fillStyle='#111827';g.font='bold 12px '+F;g.fillText('同时 Cùng lúc',4,y1+17);
  segs.forEach(s=>{const a=x(s[0]),w=Math.max(2,x(s[1])-a);g.fillStyle=['','','#fbbf24','#f97316','#dc2626'][Math.min(4,s[2])];g.fillRect(a,y1+4,w,18);if(w>14){g.fillStyle='#fff';g.font='bold 11px '+F;g.fillText(s[2],a+4,y1+17)}});
  g.fillStyle='#111827';g.font='bold 12px '+F;g.fillText('我 Tôi',4,yMe+17);
- logs.forEach(l=>{const a=x(l.a),w=Math.max(1.5,x(l.b)-a);g.fillStyle=A[l.e.act].c;g.fillRect(a,yMe+4,w,18)});
+ logs.forEach(l=>{const a=x(l.a),w=Math.max(1.5,x(l.b)-a);g.fillStyle=A[l.e.act].c;g.fillRect(a,yMe+4,w,18);if(w>3){g.fillStyle='#fff';g.fillRect(a,yMe+4,1,18)}});
  g.font='11px '+F;leg.forEach(p=>{const xx=12+p[1],yy=yMe+40+p[2]*16;g.fillStyle=p[0].c;g.fillRect(xx,yy-9,10,10);g.fillStyle='#374151';g.fillText(p[0].zh,xx+14,yy)});
  let y=yT;
  rows.forEach(r=>{const t=r.t,m=mm(r),ov=over(r),col=TC[t.type]||TC.recv,a=x(r.a),w=Math.max(3,x(r.e)-a);
@@ -366,7 +389,7 @@ function wdOf(k){const [y,m,d]=k.split('-').map(Number);return WDN[new Date(y,m-
 function jumpDate(){const i=document.createElement('input');i.type='date';i.value=view;i.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none;width:1px;min-height:0';
  i.onchange=()=>{if(i.value){view=i.value;render()}i.remove()};document.body.appendChild(i);try{i.showPicker()}catch(e){i.click()}}
 function headHtml(td,act,st){
- let h=`<div><div class="hd"><button class="ib" onclick="shift(-1)" aria-label="prev">◀</button><div class="hc" onclick="jumpDate()"><b>${view}</b> <small style="display:inline">${wdOf(view)}</small><small>资材课 · Nhật ký kho${td?'':' · <span class=bad>ngày cũ</span>'}</small><small id="st" class="mu"></small></div><button class="ib" onclick="shift(1)" aria-label="next">▶</button></div>`;
+ let h=`<div><div class="hd"><button class="ib" onclick="shift(-1)" aria-label="prev">◀</button><div class="hc" onclick="jumpDate()"><b>${view}</b> <small style="display:inline">${wdOf(view)}</small><small>资材课 · Nhật ký kho · ${VER}${td?'':' · <span class=bad>ngày cũ</span>'}</small><small id="st" class="mu"></small></div><button class="ib" onclick="shift(1)" aria-label="next">▶</button></div>`;
  if(!td)h+=`<div class="banner">Đang xem ngày cũ — chỉ sửa/xuất được · <a href="#" onclick="view=dk(Date.now());render();return false">Về hôm nay 回到今天</a></div>`;
  else if(act){const a=A[act.act];h+=`<div class="now" style="--c:${a.c}"><div class="nm"><b>${esc(an(act))}</b><div class="pr"><button class="pill" onclick="fixStart('${act.id}')">从 ${T(act.start)} ✎</button></div></div><div class="tm" id="tick" data-s="${act.start}">00:00:00</div><button class="stop" onclick="stopAct()" aria-label="stop">⏹</button></div>`;
   if(act.act==='walk')h+=`<div class="chips sub"><small class="mu" style="align-self:center">去 Đến:</small>${PLACES.map(p=>`<button class="chip ${act.to===p[0]?'sel':''}" onclick="setTo('${act.id}','${p[0]}')">${pl(p)}</button>`).join('')}</div>`;
@@ -380,18 +403,38 @@ function truckCard(t,td){
  const s=stage(t),ty=tyOf(t),nm=tname(t),a=t.win||t.start||t.arrive,en=t.done||t.end,u=mins(a,en||Date.now()),over=t.type==='coil'&&u>STD;
  if(s==='done'&&!EXP[t.id])return `<div class="card truck row" onclick="EXP['${t.id}']=1;render()" style="min-height:48px;padding:8px 12px;opacity:.9;cursor:pointer"><span class="sp">✔ <b>${nm}</b> <small>${ty[2]}</small></span><small>${T(a)}–${T(en)} · ${D(u)}${over?' · <span class=bad>+'+(u-STD)+"'</span>":''}</small></div>`;
  const showR=over||t.reasons.length||s==='done';
- return `<div class="card truck" style="${over?'border-color:var(--warn)':''}"><div class="h"><span onclick="tEditDlg('${t.id}')" style="cursor:pointer">${nm} <small>${ty[2]}</small> ✎</span><small>${s==='done'?'<a href="#" onclick="delete EXP[\''+t.id+'\'];render();return false">▲ thu gọn</a>':'开始 '+T(a)}</small></div>
+ return `<div class="card truck" style="${over?'border-color:var(--warn)':''}"><div class="h"><span onclick="tEditDlg('${t.id}')" style="cursor:pointer">${nm} <small>${ty[2]}</small> ✎</span>${s==='done'?`<span class="row" style="gap:6px">${td?`<button class="pill" onclick="bbTruckEnd('${t.id}')">⏪ Sửa giờ</button>`:''}<small><a href="#" onclick="delete EXP['${t.id}'];render();return false">▲ thu gọn</a></small></span>`:(td?`<button class="pill" onclick="bbTruckStart('${t.id}')">从 ${T(a)} ⏪</button>`:`<small>开始 ${T(a)}</small>`)}</div>
   <div class="big ${over?'bad ':''}${en?'':'tu'}" ${en?'':'data-s="'+a+'"'}>${D(u)}</div><small>${s==='done'?T(a)+'–'+T(en):'进行中 Đang nhận'}</small>
   ${over?`<div class="bad" style="font-weight:700;margin-top:6px">⚠ 超标准 vượt chuẩn ${STD}' → +${u-STD}'</div>`:''}
   ${td&&s!=='done'?`<button class="ok full" style="margin-top:10px;min-height:54px;font-size:18px" onclick="tStep('${t.id}')">✔ 完成 Xong</button>`:''}
-  ${t.type==='chem'?`<div style="margin-top:10px"><small class="mu">NCC 供应商</small><input value="${esc(t.sup||'')}" placeholder="Gõ tên NCC / 名称 (lọc danh mục, hoặc đặt tên riêng)" autocomplete="off" oninput="supType('${t.id}',this.value)" style="width:100%;margin-top:4px;padding:10px;font-size:16px"><div class="chips" id="sc-${t.id}">${supChips(t.id,t.sup&&!(S.sups.includes(t.sup)||CAT.includes(t.sup))?t.sup:'')}</div></div>`:''}
   ${showR?`<div class="chips">${REASONS.map(r=>`<button class="chip ${t.reasons.includes(r[0])?'on':''}" onclick="tReason('${t.id}','${r[0]}')">${r[0]} <small style="color:inherit;opacity:.7">${r[1]}</small></button>`).join('')}</div>`:''}</div>`}
+function filterTypes(q){
+ q=String(q||'').trim().toLowerCase();
+ document.querySelectorAll('#tgrid .act').forEach(b=>{b.style.display=!q||b.textContent.toLowerCase().includes(q)?'':'none'});
+}
+function quickAddType(){
+ const inp=document.getElementById('tq'),name=(inp?inp.value:'').trim();
+ if(!name){inp&&inp.focus();return}
+ const ex=TYPES.find(x=>!x[5]&&(x[1].toLowerCase()===name.toLowerCase()||x[2].toLowerCase()===name.toLowerCase()));
+ if(ex){if(inp)inp.value='';addTruck(ex[0]);return}
+ const c=genColor(TYPES.map(x=>x[4]));
+ TYPES.push(['c'+uid(),name,'',1,c,0]);
+ S.cfg.types=TYPES;rebuild();persist();
+ if(inp)inp.value='';
+ render();toast('✔ Đã thêm NCC: '+name);
+}
 function tabTruck(td,st){
- let h=`<div class="sh"><h2>收货 Nhận hàng · +1 xe</h2><button class="ghost" onclick="cfgDlg('types')">✎ Sửa nút</button></div>`;
- if(td)h+=`<div class="grid">${TYPES.filter(x=>!x[5]).map(x=>`<button class="act" style="--c:${TC[x[0]]}" onclick="addTruck('${x[0]}')"><b>${x[1]}</b><small>${x[2]} · +1 xe</small></button>`).join('')}</div>`;
- h+=`<button class="full" style="margin:10px 0" onclick="backTruckDlg()">＋ 补录车辆 Thêm xe bù</button>`;
  const act0=st.trucks.filter(t=>stage(t)!=='done'),done0=st.trucks.filter(t=>stage(t)==='done');
- act0.concat(done0).forEach(t=>{h+=truckCard(t,td)});
+ let h='';
+ act0.forEach(t=>{h+=truckCard(t,td)});
+ h+=`<div class="sh"><h2>收货 Nhận hàng · +1 xe</h2><button class="ghost" onclick="cfgDlg('types')">✎ Sửa nút</button></div>`;
+ const vis=TYPES.filter(x=>!x[5]);
+ if(td){
+  h+=`<div class="row" style="gap:6px;margin-bottom:8px"><input id="tq" placeholder="🔍 Tìm hoặc gõ NCC mới…" oninput="filterTypes(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddType()}" style="min-height:40px;padding:8px 10px"><button type="button" class="pri" style="min-height:40px;padding:0 12px;white-space:nowrap" onclick="quickAddType()">＋ Thêm NCC</button></div>`;
+  h+=`<div id="tgrid" class="grid${vis.length>8?' many':''}">${vis.map(x=>`<button class="act" style="--c:${TC[x[0]]}" onclick="addTruck('${x[0]}')"><b>${esc(x[1])}</b><small>${esc(x[2]||'+1 xe')}</small></button>`).join('')}</div>`;
+ }
+ h+=`<button class="full" style="margin:10px 0" onclick="backTruckDlg()">＋ 补录车辆 Thêm xe bù</button>`;
+ done0.forEach(t=>{h+=truckCard(t,td)});
  if(!st.trucks.length)h+=`<small>Chưa có xe nào hôm nay.</small>`;
  return h}
 function tabLog(d,td){
@@ -433,24 +476,33 @@ const dayStartMs=()=>toMs(view,'00:00');
 // việc liền trước (kết thúc đúng lúc việc này bắt đầu) / liền sau (bắt đầu đúng lúc việc này kết thúc)
 function neighbors(e){const L=day().log;return {prev:L.find(x=>x!==e&&x.end&&Math.abs(x.end-e.start)<2000),next:e.end?L.find(x=>x!==e&&Math.abs(x.start-e.end)<2000):null}}
 function lowerBound(e,prev){if(prev)return prev.start;const ends=day().log.filter(x=>x!==e&&x.end&&x.end<=e.start).map(x=>x.end);return ends.length?Math.max(...ends):dayStartMs()}
-// --- thanh lùi giờ (hiện ~20s sau khi bắt đầu/dừng): chạm "15' trước" là xong, việc trước tự khớp
+// --- thanh lùi giờ (hiện ~20s sau khi bắt đầu/dừng việc hoặc xe): chạm "15' trước" là xong, việc/xe tự khớp
 function bbStart(id,prevId){BB={kind:'start',id,prevId};bbDraw();bbArm()}
 function bbStop(id){BB={kind:'stop',id};bbDraw();bbArm()}
+function bbTruckStart(id,logId,prevLogId){BB={kind:'tstart',id,logId:logId||null,prevLogId:prevLogId||null};bbDraw();bbArm()}
+function bbTruckEnd(id,logId){BB={kind:'tend',id,logId:logId||null};bbDraw();bbArm()}
 function bbArm(){clearTimeout(bbTm);bbTm=setTimeout(bbHide,20000)}
 function bbHide(){BB=null;clearTimeout(bbTm);const el=document.getElementById('bb');if(el)el.className=''}
-function bbCur(){return BB&&day().log.find(x=>x.id===BB.id)}
+function bbCur(){if(!BB)return null;return (BB.kind==='tstart'||BB.kind==='tend')?truck(BB.id):day().log.find(x=>x.id===BB.id)}
 function bbDraw(){const el=document.getElementById('bb'),e=bbCur();if(!e){bbHide();return}
- const prev=BB.kind==='start'?day().log.find(x=>x.id===BB.prevId):null,cur=BB.kind==='start'?e.start:e.end,lo=BB.kind==='start'?lowerBound(e,prev):e.start;
+ let cur,lo,ttl;
+ if(BB.kind==='tstart'){cur=e.win||e.start||e.arrive;lo=dayStartMs();ttl='🚚 <b>'+esc(tname(e))+'</b> bắt đầu lúc <b>'+T(cur)+'</b><br><span class="mu">Thực ra xe bắt đầu lúc mấy giờ? Chạm để lùi giờ:</span>'}
+ else if(BB.kind==='tend'){const a=e.win||e.start||e.arrive;cur=e.done||e.end;lo=a;ttl='✔ <b>'+esc(tname(e))+'</b> xong lúc <b>'+T(cur)+'</b> ('+D(mins(a,cur))+')<br><span class="mu">Thực ra xe xong lúc mấy giờ? Chạm để lùi giờ:</span>'}
+ else{const prev=BB.kind==='start'?day().log.find(x=>x.id===BB.prevId):null;cur=BB.kind==='start'?e.start:e.end;lo=BB.kind==='start'?lowerBound(e,prev):e.start;ttl=(BB.kind==='start'?'▶ <b>'+esc(an(e))+'</b> bắt đầu':'⏹ <b>Đã dừng</b>')+' lúc <b>'+T(cur)+'</b><br><span class="mu">Thực ra là lúc mấy giờ? Chạm để lùi giờ:</span>'}
  const chips=BBN.map(n=>{const ok=cur-n*60000>=lo;return `<button class="chip" ${ok?'':'disabled'} onclick="bbMove(${n})">${n<60?n+"'":'1h'} trước</button>`}).join('');
- el.innerHTML=`<div class="row"><div class="sp t">${BB.kind==='start'?'▶ <b>'+esc(an(e))+'</b> bắt đầu':'⏹ <b>Đã dừng</b>'} lúc <b>${T(cur)}</b><br><span class="mu">Thực ra là lúc mấy giờ? Chạm để lùi giờ:</span></div><button class="ghost sq" onclick="bbHide()" aria-label="close">✕</button></div><div class="chips">${chips}<button class="chip pri" onclick="bbPick()">🕒 Chọn giờ…</button></div>`;
+ el.innerHTML=`<div class="row"><div class="sp t">${ttl}</div><button class="ghost sq" onclick="bbHide()" aria-label="close">✕</button></div><div class="chips">${chips}<button class="chip pri" onclick="bbPick()">🕒 Chọn giờ…</button></div>`;
  el.className='on'}
 function bbSet(ms){const e=bbCur();if(!e)return;const L=day().log,now=Date.now();
- if(BB.kind==='start'){const prev=L.find(x=>x.id===BB.prevId),lo=lowerBound(e,prev);ms=Math.max(lo,Math.min(ms,now));e.start=ms;if(prev)prev.end=ms}
+ if(BB.kind==='tstart'){const old=e.win||e.start||e.arrive;ms=Math.max(dayStartMs(),Math.min(ms,e.done||e.end||now));e.arrive=e.win=e.start=ms;const lg=BB.logId&&L.find(x=>x.id===BB.logId);if(lg&&Math.abs(lg.start-old)<2000){lg.start=ms;const pv=BB.prevLogId&&L.find(x=>x.id===BB.prevLogId);if(pv)pv.end=Math.max(pv.start,ms)}}
+ else if(BB.kind==='tend'){const a=e.win||e.start||e.arrive,old=e.done||e.end;ms=Math.max(a,Math.min(ms,now));e.end=e.wout=e.done=ms;const lg=BB.logId&&L.find(x=>x.id===BB.logId);if(lg&&lg.end&&Math.abs(lg.end-old)<2000)lg.end=Math.max(lg.start,ms)}
+ else if(BB.kind==='start'){const prev=L.find(x=>x.id===BB.prevId),lo=lowerBound(e,prev);ms=Math.max(lo,Math.min(ms,now));e.start=ms;if(prev)prev.end=ms}
  else{ms=Math.max(e.start,Math.min(ms,now));e.end=ms}
  save();render();bbDraw();bbArm()}
-function bbMove(n){const e=bbCur();if(e)bbSet((BB.kind==='start'?e.start:e.end)-n*60000)}
+function bbMove(n){const e=bbCur();if(!e)return;const cur=BB.kind==='tstart'?(e.win||e.start||e.arrive):BB.kind==='tend'?(e.done||e.end):(BB.kind==='start'?e.start:e.end);bbSet(cur-n*60000)}
 function bbPick(){const e=bbCur();if(!e)return;clearTimeout(bbTm);
- openPicker({title:BB.kind==='start'?'Việc này thực sự bắt đầu lúc?':'Việc này thực sự dừng lúc?',value:T(BB.kind==='start'?e.start:e.end),ok:v=>bbSet(toMs(view,v))})}
+ const cur=BB.kind==='tstart'?(e.win||e.start||e.arrive):BB.kind==='tend'?(e.done||e.end):(BB.kind==='start'?e.start:e.end);
+ const title=BB.kind==='tstart'?'Xe này thực sự bắt đầu lúc?':BB.kind==='tend'?'Xe này thực sự xong lúc?':(BB.kind==='start'?'Việc này thực sự bắt đầu lúc?':'Việc này thực sự dừng lúc?');
+ openPicker({title,value:T(cur),ok:v=>bbSet(toMs(view,v))})}
 // --- chỉnh giờ bắt đầu của việc đang chạy (chạm vào "从 hh:mm ✎" trên thẻ đang làm)
 function fixStart(id){const e=day().log.find(x=>x.id===id);if(!e)return;
  openPicker({title:'Việc này thực sự bắt đầu lúc?',value:T(e.start),ok:v=>{const nb=neighbors(e),lo=nb.prev?nb.prev.start:dayStartMs();const ms=Math.max(lo,Math.min(toMs(view,v),e.end||Date.now()));e.start=ms;if(nb.prev)nb.prev.end=ms;save();render()}})}
@@ -568,7 +620,7 @@ function doSync(){
  for(const k in S.days)for(const [f,t] of KIND)for(const r of S.days[k][f]||[])if(r.u>(r.pu||0)){p[t].push(toRow(f,k,r));sent.rows.push({id:r.id,u:r.u})}
  setSt();
  rpc(p).then(res=>{busy=false;errN=0;
-  try{if(res&&Array.isArray(res.sups)&&res.sups.length){CAT=res.sups;try{localStorage.setItem('kholog.cat',JSON.stringify(CAT))}catch(e){}}ack(sent);const ch=merge(res);persist();lastOk=Date.now();setSt();if(ch)softRender()}catch(e){errN++;errMsg=String(e);setSt()}
+  try{ack(sent);const ch=merge(res);persist();lastOk=Date.now();setSt();if(ch)softRender()}catch(e){errN++;errMsg=String(e);setSt()}
   if(again){again=false;schedule(100)}},
  err=>{busy=false;errN++;errMsg=String(err&&err.message||err);setSt();schedule(Math.min(30000,3000*errN))})}
 setInterval(()=>{if(!document.hidden)schedule(0)},15000);
